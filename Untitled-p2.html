@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Alfiya Anjum</title>
+  <meta name="description" content="Simple portfolio website built with only HTML & CSS." />
+  <style>
+    /* =========================
+       Minimal CSS (no JS)
+       Inspired by common layouts from HTML/CSS-only portfolio tutorials
+       Customize variables to re-theme fast
+    ========================== */
+    :root{
+      --bg:#0f1220;
+      --panel:#14182b;
+      --text:#e6e9ff;
+      --muted:#a9afd6;
+      --accent:#7c5cff;
+      --accent-2:#24d3ee;
+      --ring: 0 0 0 3px rgba(124,92,255,.25);
+      --shadow: 0 8px 24px rgba(0,0,0,.35);
+      --radius: 16px;
+      --maxw: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg),#0b0e1a 40%, #0a0d18);color:var(--text);font:500 16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,'Noto Sans','Apple Color Emoji','Segoe UI Emoji'}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Layout */
+    .container{max-width:var(--maxw);margin:auto;padding:0 20px}
+
+    /* Nav */
+    header{position:sticky;top:0;z-index:50;background:rgba(15,18,32,.7);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.4px}
+    .brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));box-shadow:0 0 0 4px rgba(124,92,255,.25)}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:999px;color:var(--muted)}
+    nav a:hover{background:rgba(124,92,255,.12);color:var(--text)}
+    .cta{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0e1a;padding:10px 14px;border-radius:999px;font-weight:700}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:72px 0}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(36,211,238,.14);color:var(--accent-2);font-size:13px;margin-bottom:12px}
+    h1{font-size:clamp(32px,6vw,56px);line-height:1.08;margin:0 0 12px}
+    .lead{color:var(--muted);font-size:clamp(16px,2.4vw,18px)}
+    .actions{display:flex;gap:12px;margin-top:22px}
+    .btn{display:inline-block;padding:12px 16px;border-radius:12px;background:#1a1f35;border:1px solid rgba(255,255,255,.07);box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#0b0e1a;font-weight:800}
+
+    .card{background:radial-gradient(1200px 400px at -10% -10%, rgba(124,92,255,.15), transparent 30%),
+            linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+          border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .portrait{position:relative;overflow:hidden}
+    .portrait::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 160px at 120% 120%, rgba(36,211,238,.25), transparent 40%)}
+    .portrait img{border-radius:var(--radius)}
+
+    /* Sections */
+    section{padding:48px 0}
+    .sec-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+    .sec-head h2{margin:0;font-size:28px}
+    .muted{color:var(--muted)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .about p{margin:0}
+    .pill{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px;margin:6px 6px 0 0;color:var(--muted)}
+
+    /* Skills/Services */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .tile{padding:18px}
+    .tile h3{margin:6px 0 6px;font-size:18px}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{overflow:hidden}
+    .project img{height:180px;object-fit:cover;border-top-left-radius:var(--radius);border-top-right-radius:var(--radius)}
+    .project .pad{padding:14px}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    .contact .card{padding:18px}
+    .in{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0f1326;color:var(--text)}
+    .in:focus{outline:none;box-shadow:var(--ring)}
+    textarea.in{min-height:120px;resize:vertical}
+
+    footer{padding:28px 0;border-top:1px solid rgba(255,255,255,.06);color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .projects{grid-template-columns:1fr 1fr}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      nav ul{display:none}
+      .grid,.projects{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> <span>Your Name</span></div>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">Frontend Developer</span>
+        <h1>Hello, I’m <span style="background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent">Alfiya Anjum</span>.
+          I build clean, modern websites using only HTML & CSS.</h1>
+        <p class="lead">I’m a BCA student passionate about building clean, responsive websites. I love working on creative front-end projects and exploring ethical hacking. My goal is to bring ideas to life with secure, user-friendly solutions..</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="card portrait">
+        <!-- Replace with your headshot or illustration -->
+        <img src="https://media.istockphoto.com/id/1439425791/photo/digital-technology-software-development-concept-coding-programmer-working-on-laptop-with.jpg?s=612x612&w=0&k=20&c=43WZfDZcnI2lULx83NVAtFiGyzKHzi4HyLqYZgggX-c=" />
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="card" style="padding:18px">
+        <div class="sec-head"><h2>About</h2><span class="muted">Who I am</span></div>
+        <p>I’m a web developer focused on crafting accessible, responsive interfaces. I enjoy translating designs into fast, semantic HTML and elegant CSS.</p>
+        <p class="muted" style="margin-top:10px">Open to freelance and full‑time roles.</p>
+        <div style="margin-top:10px">
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">Responsive Design</span>
+          <span class="pill">Accessibility</span>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div class="sec-head"><h2>Details</h2><span class="muted">Quick facts</span></div>
+        <p><strong>Location:</strong> xxxx</p>
+        <p><strong>Email:</strong> miaalaanwilson16@gmail.com</p>
+        <p><strong>Resume:</strong> <a href="#" style="text-decoration:underline">see resume</a></p>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Skills & Services</h2><span class="muted">What I do</span></div>
+      <div class="grid">
+        <article class="card tile">
+          <h3>Web Development</h3>
+          <p class="muted">Building clean, responsive websites..</p>
+        </article>
+        <article class="card tile">
+          <h3>UI/UX Design</h3>
+          <p class="muted">Adding interactivity to web projects.</p>
+        </article>
+        <article class="card tile">
+          <h3>Cyber security fundamentals</h3>
+          <p class="muted">Exploring ethical hacking and network security.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head"><h2>Projects</h2><span class="muted">Selected work</span></div>
+      <div class="projects">
+        <article class="card project">
+          <img src="https://cdn.prod.website-files.com/65f7f0027cb1900111ab2e6f/6708002004701cc4cbd43522_IP-Scanner_Netzwerk-Scanner_Docusnap-Blog.webp" />
+          <div class="pad">
+            <h3>Network Scanner (Practice Project)</h3>
+            <p class="muted">A simple tool that demonstrates basic scanning concepts.</p>
+            <p><a href="#" class="btn" style="padding:8px 12px">Live Demo</a></p>
+          </div>
+        </article>
+        <article class="card project">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtrrHmkS0VX-4ok7o7PVZu3NHhHvmPYs0WfA&s" />
+          <div class="pad">
+            <h3>Password Strength Checker</h3>
+            <p class="muted">A web-based tool to test and improve password security.</p>
+            <p><a href="#" class="btn" style="padding:8px 12px">Live Demo</a></p>
+          </div>
+        </article>
+        <article class="card project">
+          <img src="https://imageio.forbes.com/specials-images/imageserve/65cb9e725c84496aeccd33c1/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds"/>
+          <div class="pad">
+            <h3>Phishing Awareness Page</h3>
+            <p class="muted">A demo webpage that teaches users how to spot phishing attempts with examples.</p>
+            <p><a href="#" class="btn" style="padding:8px 12px">Live Demo</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="sec-head"><h2>Contact</h2><span class="muted">Let’s talk</span></div>
+      <div class="contact">
+        <form class="card" onsubmit="return false" aria-label="Contact form (static demo)">
+          <label class="muted" for="name">Name</label>
+          <input id="name" class="in" placeholder="Your name" />
+          <div style="height:12px"></div>
+          <label class="muted" for="email">Email</label>
+          <input id="email" class="in" type="email" placeholder="you@example.com" />
+          <div style="height:12px"></div>
+          <label class="muted" for="msg">Message</label>
+          <textarea id="msg" class="in" placeholder="Tell me about your project..."></textarea>
+          <div style="height:16px"></div>
+          <button class="btn primary" type="submit">Send Message</button>
+          <p class="muted" style="margin-top:8px"></p>
+        </form>
+        <div class="card" style="padding:18px">
+          <h3>Connect</h3>
+          <p class="muted"> email: <a href="mailto:you@example.com" style="text-decoration:underline">miaalanwilson16@gmail.com</a></p>
+          <p class="muted">Find me on <a href="#" style="text-decoration:underline">LinkedIn</a> • <a href="#" style="text-decoration:underline">GitHub</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y">2025</span> Alfiya Anjum </div>
+    <script>
+      // keep year current without extra libraries
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </footer>
+</body>
+</html>
